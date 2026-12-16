@@ -1,55 +1,24 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import * as api from '../services/api';
+"use client";
+
+import React, { createContext, useContext, useState, useCallback } from 'react';
+import { api } from '../services/api';
 
 const DataContext = createContext();
 
-export const DataProvider = ({ children }) => {
-  const [data, setData] = useState({
-    settings: api.getSettings(),
-    banners: api.getBanners(),
-    courses: api.getCourses(),
-    toppers: api.getToppers(),
-    results: api.getResults(),
-    faculty: api.getFaculty(),
-    studyMaterials: api.getStudyMaterials(),
-    availableForms: api.getAvailableForms(),
-    gallery: api.getGalleryItems(),
-    testimonials: api.getTestimonials(),
-    faqs: api.getFaqs(),
-    admissions: api.getAdmissions(),
-    enquiries: api.getEnquiries(),
-    leads: api.getLeads()
-  });
+// The server sends the site content with the page. Pages are cached and rebuilt when the admin saves, so there is
+// nothing to fetch again on every page change (that used to cost a database read each time).
+// `refreshData` is still there for a screen that wants to reload the content by hand.
+export const DataProvider = ({ initialData, children }) => {
+  const [data, setData] = useState(initialData);
 
-  const refreshData = useCallback(() => {
-    setData({
-      settings: api.getSettings(),
-      banners: api.getBanners(),
-      courses: api.getCourses(),
-      toppers: api.getToppers(),
-      results: api.getResults(),
-      faculty: api.getFaculty(),
-      studyMaterials: api.getStudyMaterials(),
-      availableForms: api.getAvailableForms(),
-      gallery: api.getGalleryItems(),
-      testimonials: api.getTestimonials(),
-      faqs: api.getFaqs(),
-      admissions: api.getAdmissions(),
-      enquiries: api.getEnquiries(),
-      leads: api.getLeads()
-    });
+  const refreshData = useCallback(async () => {
+    try {
+      const res = await fetch('/api/content', { cache: 'no-store' });
+      if (res.ok) setData(await res.json());
+    } catch { /* offline: keep what is already shown */ }
   }, []);
 
-  useEffect(() => {
-    window.addEventListener('pma_data_changed', refreshData);
-    return () => window.removeEventListener('pma_data_changed', refreshData);
-  }, [refreshData]);
-
-  return (
-    <DataContext.Provider value={{ ...data, refreshData, api }}>
-      {children}
-    </DataContext.Provider>
-  );
+  return <DataContext.Provider value={{ ...data, refreshData, api }}>{children}</DataContext.Provider>;
 };
 
 export const useData = () => {

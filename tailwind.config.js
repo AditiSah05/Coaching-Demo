@@ -1,42 +1,42 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,jsx}",
   ],
   theme: {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#0B2545',
-          deep: '#0B2545',
-          dark: '#07182D',
-          light: '#134074',
+          DEFAULT: '#021527',
+          deep: '#021527',
+          dark: '#010E1B',
+          light: '#0B2C4A',
         },
         sea: {
-          blue: '#13A0C9',
-          light: '#E6F6FB',
-          dark: '#0E7A9B',
+          blue: '#BFA888',
+          light: '#F3EDE2',
+          dark: '#A68F6D',
         },
         terracotta: {
-          DEFAULT: '#E4572E',
-          hover: '#CD421A',
-          light: '#FDF0EC',
+          DEFAULT: '#BFA888',
+          hover: '#A68F6D',
+          light: '#F3EDE2',
         },
         gold: {
-          DEFAULT: '#F2B632',
-          hover: '#E0A31B',
-          light: '#FEF8E9',
+          DEFAULT: '#BFA888',
+          hover: '#A68F6D',
+          light: '#F3EDE2',
         },
         ivory: {
-          DEFAULT: '#FBF6EC',
+          DEFAULT: '#F4F2ED',
           card: '#FFFFFF',
-          dark: '#F3E8D3',
+          dark: '#E8E3D8',
         },
-        ink: '#14213D',
+        ink: '#3A3A3A',
+        goldtext: '#7A6340',
         seagreen: {
-          DEFAULT: '#2A9D8F',
-          light: '#EAF6F4',
+          DEFAULT: '#20A898',
+          light: '#E3F8F5',
         }
       },
       fontFamily: {
@@ -44,15 +44,15 @@ export default {
         sans: ['Poppins', 'DM Sans', 'sans-serif'],
       },
       borderRadius: {
-        '2xl': '20px',
-        '3xl': '28px',
-        '4xl': '36px',
+        '2xl': '14px',
+        '3xl': '20px',
+        '4xl': '28px',
       },
       boxShadow: {
-        'chunky': '0 10px 25px -5px rgba(11, 37, 69, 0.12), 0 8px 10px -6px rgba(11, 37, 69, 0.08)',
-        'chunky-lg': '0 20px 35px -10px rgba(11, 37, 69, 0.18), 0 10px 15px -8px rgba(11, 37, 69, 0.12)',
-        'terracotta': '0 10px 25px -5px rgba(228, 87, 46, 0.3)',
-        'sea': '0 10px 25px -5px rgba(19, 160, 201, 0.3)',
+        'chunky': '0 1px 2px rgba(2, 21, 39, 0.04), 0 12px 32px -12px rgba(2, 21, 39, 0.14)',
+        'chunky-lg': '0 2px 4px rgba(2, 21, 39, 0.05), 0 28px 56px -20px rgba(2, 21, 39, 0.25)',
+        'terracotta': '0 10px 25px -5px rgba(191, 168, 136, 0.35)',
+        'sea': '0 10px 25px -5px rgba(191, 168, 136, 0.3)',
       }
     },
   },
